@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ActionApproval } from '../features/approvals/components/ActionApproval'
+import { ActionApproval } from '../components/approval/ActionApproval'
 
 export const Route = createFileRoute('/approvals')({
   component: Approvals

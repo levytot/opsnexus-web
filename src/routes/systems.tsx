@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { MCPSystemsList } from '../features/mcp/components/MCPSystemsList'
+import { MCPSystemsList } from '../components/system/MCPSystemsList'
 
 export const Route = createFileRoute('/systems')({
   component: Systems

@@ -11,15 +11,17 @@
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
-import { Route as TasksImport } from './routes/tasks'
 import { Route as SystemsImport } from './routes/systems'
 import { Route as SopImport } from './routes/sop'
 import { Route as ChatImport } from './routes/chat'
 import { Route as ApprovalsImport } from './routes/approvals'
 import { Route as AnalyticsImport } from './routes/analytics'
 import { Route as IndexImport } from './routes/index'
-import { Route as AgentProfilesImport } from './routes/agent-profiles'
+import { Route as AgentsImport } from './routes/agents'
 import { Route as TraceImport } from './routes/trace'
+import { Route as TasksImport } from './routes/tasks'
+import { Route as SchedulesImport } from './routes/schedules'
+import { Route as TaskRunsImport } from './routes/task-runs'
 
 // Create/Update Routes
 
@@ -58,13 +60,23 @@ const IndexRoute = IndexImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const AgentProfilesRoute = AgentProfilesImport.update({
-  path: '/agent-profiles',
+const AgentsRoute = AgentsImport.update({
+  path: '/agents',
   getParentRoute: () => rootRoute,
 } as any)
 
 const traceRoute = TraceImport.update({
   path: '/trace',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const SchedulesRoute = SchedulesImport.update({
+  path: '/schedules',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const TaskRunsRoute = TaskRunsImport.update({
+  path: '/task-runs',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -121,11 +133,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TasksImport
       parentRoute: typeof rootRoute
     }
-    '/agent-profiles': {
-      id: '/agent-profiles'
-      path: '/agent-profiles'
-      fullPath: '/agent-profiles'
-      preLoaderRoute: typeof AgentProfilesImport
+    '/agents': {
+      id: '/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof AgentsImport
       parentRoute: typeof rootRoute
     }
     '/trace': {
@@ -133,6 +145,20 @@ declare module '@tanstack/react-router' {
       path: '/trace'
       fullPath: '/trace'
       preLoaderRoute: typeof TraceImport
+      parentRoute: typeof rootRoute
+    }
+    '/schedules': {
+      id: '/schedules'
+      path: '/schedules'
+      fullPath: '/schedules'
+      preLoaderRoute: typeof SchedulesImport
+      parentRoute: typeof rootRoute
+    }
+    '/task-runs': {
+      id: '/task-runs'
+      path: '/task-runs'
+      fullPath: '/task-runs'
+      preLoaderRoute: typeof TaskRunsImport
       parentRoute: typeof rootRoute
     }
   }
@@ -148,8 +174,10 @@ export const routeTree = rootRoute.addChildren({
   SopRoute,
   SystemsRoute,
   TasksRoute,
-  AgentProfilesRoute,
+  AgentsRoute,
   traceRoute,
+  SchedulesRoute,
+  TaskRunsRoute,
 })
 
 /* prettier-ignore-end */

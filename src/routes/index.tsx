@@ -1,6 +1,6 @@
 import { createRoute } from '@tanstack/react-router'
 import { Route as rootRoute } from './__root'
-import { Dashboard } from '../features/dashboard/components/Dashboard'
+import { Dashboard } from '../components/dashboard/Dashboard'
 
 export const Route = createRoute({
   getParentRoute: () => rootRoute,

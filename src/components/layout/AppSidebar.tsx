@@ -1,5 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router';
-import { LayoutDashboard, MessageSquare, Activity, ShieldCheck, FileCode, Server, BarChart, LucideIcon, Users, MonitorPlay } from 'lucide-react';
+import { LayoutDashboard, MessageSquare, Activity, ShieldCheck, Workflow, Server, BarChart, LucideIcon, Waypoints, Bot, ListTodo } from 'lucide-react';
 
 const SidebarItem = ({ to, icon: Icon, label, badge }: { to: string, icon: LucideIcon, label: string, badge?: number }) => {
   const location = useLocation();
@@ -39,23 +39,27 @@ export function AppSidebar() {
   const pendingApprovalsCount = approvals.filter(a => a.status === 'pending').length;
 
   return (
-    <aside className="w-16 hover:w-56 transition-all duration-300 ease-in-out bg-zinc-900 border-r border-zinc-800 flex flex-col z-20 shadow-xl overflow-hidden fixed h-full">
-      <div className="h-14 flex items-center justify-center border-b border-zinc-800 flex-shrink-0">
-        <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-xl tracking-tighter">
-          O
+    <aside className="group w-16 hover:w-56 transition-all duration-300 ease-in-out bg-zinc-900 border-r border-zinc-800 flex flex-col z-20 shadow-xl overflow-hidden fixed h-full">
+      <div className="h-16 flex items-center gap-3 px-3 border-b border-zinc-800/80 flex-shrink-0">
+        <div className="w-10 h-10 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-blue-400 shadow-sm flex-shrink-0">
+          <Waypoints className="w-5 h-5" />
         </div>
-        <span className="ml-3 font-bold text-white whitespace-nowrap opacity-0 group-hover:opacity-100 hidden">OpsNexus</span>
+        <div className="min-w-0 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 whitespace-nowrap">
+          <div className="text-sm font-semibold text-white tracking-tight leading-5">OpsNexus</div>
+          <div className="text-[11px] font-medium text-zinc-500 leading-4">Agentic Ops Platform</div>
+        </div>
       </div>
       
       <div className="flex-1 px-2 py-4 flex flex-col gap-1 overflow-y-auto overflow-x-hidden">
         <SidebarItem to="/" icon={LayoutDashboard} label="Dashboard" />
         <SidebarItem to="/chat" icon={MessageSquare} label="Chat" />
-        <SidebarItem to="/tasks" icon={Activity} label="Tasks" />
-        <SidebarItem to="/trace" icon={MonitorPlay} label="Trace" />
+        <SidebarItem to="/trace" icon={Activity} label="Trace" />
         <SidebarItem to="/approvals" icon={ShieldCheck} label="Approvals" badge={pendingApprovalsCount} />
+        <SidebarItem to="/tasks" icon={ListTodo} label="Tasks Mgmt" />
         <div className="h-px bg-zinc-800 my-2 mx-2"></div>
-        <SidebarItem to="/agent-profiles" icon={Users} label="Agent Profiles" />
-        <SidebarItem to="/sop" icon={FileCode} label="SOP Templates" />
+        <SidebarItem to="/agents" icon={Bot} label="Agents" />
+        <SidebarItem to="/sop" icon={Workflow} label="SOP Templates" />
+        {/* <SidebarItem to="/schedules" icon={Calendar} label="Schedules" /> */}
         <SidebarItem to="/systems" icon={Server} label="Systems" />
         <SidebarItem to="/analytics" icon={BarChart} label="Analytics" />
       </div>
